@@ -1,0 +1,83 @@
+# Publish the site to GitHub Pages: https://sdlctools.github.io/marketplace/
+#
+# On every push to main (and by hand), check it (lint, tests), build the static
+# site (every route, plugin and skill prerendered, in both languages) under the
+# repo's sub-path, check the built pages, and deploy them. The build reads the
+# marketplace from sdlctools/plugins at the ref pinned in marketplace.config.json
+# (the public tarball, no credentials).
+#
+# The repo's Settings -> Pages -> Source must be "GitHub Actions".
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          # 24: the sync and session scripts are TypeScript, run by Node as they are.
+          node-version: '24'
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Test
+        run: yarn test:run
+
+      - name: Build the static site
+        run: yarn build:static
+        env:
+          BASE_PATH: /marketplace/
+          DEPLOY_TARGET: gh
+          VITE_SITE_URL: https://sdlctools.github.io
+
+      - name: Check the built pages
+        run: yarn check:static-build
+        env:
+          BASE_PATH: /marketplace/
+          DEPLOY_TARGET: gh
+          VITE_SITE_URL: https://sdlctools.github.io
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
