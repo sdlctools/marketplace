@@ -1,0 +1,9 @@
+# The private values `yarn sessions:mask` masks in a recorded session, on top of @conversationjs/redact's own rules.
+# Copy to session-masks.local.yaml (gitignored: these values are what must not be published) and fill it in.
+# `find` is a regular expression (matched without case), `replace` what it becomes.
+- find: '\bjane-doe\b'            # the user name (in paths the home rule hasn't already turned into ~)
+  replace: user
+- find: '\bJane Doe\b'            # the real name (git authors, commit trailers)
+  replace: '[name]'
+- find: '\bmy-site\.atlassian\.net\b'   # the Jira site
+  replace: example.atlassian.net

@@ -1,0 +1,9 @@
+tagline: Follows the issue's QA plan in Chrome and records each step as passed, failed or couldn't perform, with its evidence.
+features:
+  - title: The plan, checked first
+    text: It makes sure the plan the executor wrote covers every acceptance criterion before it performs a step.
+  - title: Evidence for every step
+    text: Screenshots, a GIF, console and network errors, from the issue's own running instance through Claude in Chrome.
+  - title: Judges nothing, changes nothing
+    text: It never edits or pushes code and posts nothing to Jira or GitHub. Its report ends with QA PASSED, FAILED, INCOMPLETE or NOT NEEDED.
+tryPrompt: /jira-sdlc:jira-task-qa

@@ -1,0 +1,9 @@
+tagline: Guided first-time setup of the jira-sdlc plugin in your own project.
+features:
+  - title: Four sections, in order
+    text: Local tooling, the GitHub repository, the Jira board, then the healthcheck — as the step-by-step installation guide has them.
+  - title: Checked as it goes
+    text: The bundled statuscheck verifies each section before the next, so a missing development branch or a misspelled status shows up at setup, not mid-run.
+  - title: Your secrets stay yours
+    text: It writes the team-shared .jst/jira-sdlc-tools.env, and only tells you which keys to fill in the local env by hand.
+tryPrompt: /jira-sdlc:jst-install

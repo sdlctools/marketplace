@@ -1,0 +1,10 @@
+tagline: Surveys a project and writes its stack document, so every checkout can later run its own instance of the app.
+features:
+  - title: Read like a new team member would
+    text: The repository's layout, its member repos, how it runs and its components, with a Mermaid diagram, in stack.d/STACK.md.
+  - title: Shared, or its own copy
+    text: For every resource, whether another checkout shares the main checkout's or gets a copy of its own.
+  - title: Few questions, no push
+    text: At most four questions. The document is committed on the local branch stack/survey in its own worktree, never pushed.
+tryPrompt: /stack:survey
+session: sessions/stack/survey.jsonl

@@ -1,0 +1,10 @@
+tagline: Implements the Jira issue whose worktree you are standing in, from its status change to its pull request.
+features:
+  - title: The key comes from the branch
+    text: Run it bare inside the issue's worktree. The issue key comes from the branch name, never from an argument.
+  - title: End to end
+    text: Investigation, implementation, tests, commit, push and the PR, with the issue moved through its statuses on the way.
+  - title: Run it again after a review
+    text: After a rejection it reads the reviewer's findings from the issue and updates the same PR instead of opening a second one.
+tryPrompt: /jira-sdlc:jira-task-executor
+session: sessions/jira-sdlc/jira-task-executor.jsonl

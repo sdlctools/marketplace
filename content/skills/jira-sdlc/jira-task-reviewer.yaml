@@ -1,0 +1,10 @@
+tagline: Reviews the pull requests of the issue your worktree's branch names, and records the verdict.
+features:
+  - title: Against the right base
+    text: A single issue's PRs against its base, a story's feature against the story's branch, and the story itself once every feature has merged.
+  - title: The verdict, recorded
+    text: As the jsw/review commit status on each head, with the report on GitHub and in Jira. A rejected issue goes back to In Progress.
+  - title: Never merges
+    text: Merging, landing and the Done status stay yours. It ends by listing the PRs to merge, in their order.
+tryPrompt: /jira-sdlc:jira-task-reviewer
+session: sessions/jira-sdlc/jira-task-reviewer.jsonl

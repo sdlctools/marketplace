@@ -1,0 +1,9 @@
+tagline: Starts the lead conversation with the jira-sdlc web app — the one Claude Code conversation you plan with.
+features:
+  - title: Bound to this conversation
+    text: It logs in with the start code the app's Lead view shows, so the app binds the lead to this conversation.
+  - title: Where things stand
+    text: Who the app sees, what you let the lead do while you're away, the issues in flight and what waits on you.
+  - title: Only the login changes
+    text: Without a code it carries on only when this conversation is already the lead; otherwise it says where the code comes from.
+tryPrompt: /jira-sdlc:lead <the start code from Settings → Lead>

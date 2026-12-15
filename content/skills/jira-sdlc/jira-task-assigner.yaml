@@ -1,0 +1,10 @@
+tagline: Turns a task description into Jira issues plus ready-to-work git branches and worktrees.
+features:
+  - title: Investigates, then asks
+    text: It reads the codebase first and asks about what is ambiguous before it plans anything.
+  - title: An issue or a story
+    text: When the work splits into separate pieces, it asks whether it is one issue or a story whose features run in dependency order.
+  - title: Ready to work, no code
+    text: Each issue gets its feature/ branch off the base branch and a worktree of its own. It writes no code and opens no PRs.
+tryPrompt: /jira-sdlc:jira-task-assigner Add a dark-mode toggle to the settings page
+session: sessions/jira-sdlc/jira-task-assigner.jsonl

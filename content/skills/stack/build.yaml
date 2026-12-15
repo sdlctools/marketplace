@@ -1,0 +1,10 @@
+tagline: Builds a project's ./stack from its confirmed stack document, then tries it end to end.
+features:
+  - title: One tool for every checkout
+    text: ./stack runs the app in the main checkout and as instance N in any other, handing out its own instance numbers.
+  - title: Tried, not assumed
+    text: The trial runs bootstrap, start, the URLs, status, restart, teardown and a leak check, then clone, discard and update — with up to two rounds of fixes.
+  - title: Local until you deliver it
+    text: It commits on the local branch stack/build in its own worktree, and never pushes.
+tryPrompt: /stack:build
+session: sessions/stack/build.jsonl

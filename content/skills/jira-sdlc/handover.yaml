@@ -1,0 +1,9 @@
+tagline: Writes the lead conversation's handover brief into the jira-sdlc web app, for the next lead to start from.
+features:
+  - title: What only the conversation holds
+    text: Your intent and unrecorded words, what was tried and dropped, and the next step — never the facts the app already records.
+  - title: One brief, replaced
+    text: Running it again writes a new version of the brief, under the 8,000-character budget the next lead's start line carries.
+  - title: Nothing else changes
+    text: It writes no code, starts no run and makes no other lead. Its final message is the brief itself.
+tryPrompt: /jira-sdlc:handover
