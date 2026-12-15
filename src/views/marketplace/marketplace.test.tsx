@@ -26,8 +26,8 @@ describe("the marketplace (/)", () => {
     await screen.findByTestId("marketplace");
     expect(screen.getByRole("heading", { level: 1, name: "sdlctools" })).toBeInTheDocument();
     expect(main()).toHaveTextContent(marketplace.description);
-    expect(screen.getByTestId("marketplace-release")).toHaveTextContent("Release v0.10.0");
-    expect(screen.getByTestId("marketplace-release")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/releases/tag/v0.10.0");
+    expect(screen.getByTestId("marketplace-release")).toHaveTextContent("Release v0.11.0");
+    expect(screen.getByTestId("marketplace-release")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/releases/tag/v0.11.0");
     const add = screen.getByTestId("marketplace-add");
     expect(within(add).getByText("/plugin marketplace add sdlctools/plugins")).toBeInTheDocument();
     expect(within(add).getByText("/plugin install jira-sdlc@sdlctools")).toBeInTheDocument();
@@ -37,7 +37,7 @@ describe("the marketplace (/)", () => {
       const card = within(cards).getByRole("article", { name: plugin.name });
       expect(within(card).getByRole("link", { name: plugin.name })).toHaveAttribute("href", `/plugins/${plugin.name}`);
     }
-    expect(within(cards).getByRole("article", { name: "jira-sdlc" })).toHaveTextContent("v0.9.4 · 7 skills");
+    expect(within(cards).getByRole("article", { name: "jira-sdlc" })).toHaveTextContent("v0.11.0 · 7 skills");
     expect(screen.getByTestId("marketplace-docs-link")).toHaveAttribute("href", "https://sdlctools.github.io/plugins/");
     await expectNoAxeViolations(document.documentElement, { enable: PAGE_STRUCTURE_RULES });
   });
@@ -68,7 +68,7 @@ describe("the plugins (/plugins)", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Plugins" })).toBeInTheDocument();
     const grid = screen.getByTestId("plugins-grid");
     const stack = within(grid).getByRole("article", { name: "stack" });
-    expect(stack).toHaveTextContent("v0.1.0");
+    expect(stack).toHaveTextContent("v0.11.0 · 2 skills");
     expect(stack).toHaveTextContent("development-workflow");
     expect(stack).toHaveTextContent("instances");
     expect(screen.getByText("2 plugins")).toBeInTheDocument();
@@ -105,10 +105,10 @@ describe("a plugin's page (/plugins/:plugin)", () => {
     await screen.findByTestId("plugin-jira-sdlc");
     await waitFor(() => expect(document.title).toBe("jira-sdlc — Plugin — sdlctools"));
     expect(screen.getByRole("heading", { level: 1, name: "jira-sdlc" })).toBeInTheDocument();
-    expect(screen.getByTestId("plugin-version")).toHaveTextContent("v0.9.4");
+    expect(screen.getByTestId("plugin-version")).toHaveTextContent("v0.11.0");
     expect(main()).toHaveTextContent(pluginByName("jira-sdlc")!.tagline!);
     expect(screen.getByTestId("plugin-install-command")).toHaveTextContent("/plugin install jira-sdlc@sdlctools");
-    expect(screen.getByTestId("plugin-source")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.10.0/plugins/jira-sdlc");
+    expect(screen.getByTestId("plugin-source")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.11.0/plugins/jira-sdlc");
     const skills = screen.getByTestId("plugin-skill-cards");
     expect(within(skills).getAllByRole("article")).toHaveLength(7);
     const assigner = within(skills).getByRole("article", { name: "jira-task-assigner" });
@@ -127,8 +127,8 @@ describe("a plugin's page (/plugins/:plugin)", () => {
     const contract = within(readme)
       .getAllByRole("link")
       .find((link) => link.getAttribute("href")?.endsWith("/skills/_shared/contract.md"));
-    expect(contract).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.10.0/plugins/stack/skills/_shared/contract.md");
-    expect(within(readme).getByRole("link", { name: /plugins\/stack\/README\.md/ })).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.10.0/plugins/stack/README.md");
+    expect(contract).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.11.0/plugins/stack/skills/_shared/contract.md");
+    expect(within(readme).getByRole("link", { name: /plugins\/stack\/README\.md/ })).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.11.0/plugins/stack/README.md");
   });
 
   it("lands the README's own table of contents on its headings", async () => {
@@ -167,7 +167,7 @@ describe("a skill's page (/plugins/:plugin/skills/:skill)", () => {
     // The SKILL.md, its path in the repository, and its source on GitHub at the pinned ref.
     expect(screen.getByTestId("skill-md")).toHaveTextContent("plugins/stack/skills/survey/SKILL.md");
     expect(screen.getByTestId("skill-md-text")).toHaveTextContent("name: survey");
-    expect(screen.getByTestId("skill-source")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.10.0/plugins/stack/skills/survey/SKILL.md");
+    expect(screen.getByTestId("skill-source")).toHaveAttribute("href", "https://github.com/sdlctools/plugins/blob/v0.11.0/plugins/stack/skills/survey/SKILL.md");
     // How to use it: the marketplace, the plugin, then its own command — only you start it.
     const use = screen.getByTestId("skill-use");
     expect(within(use).getByText("/plugin marketplace add sdlctools/plugins")).toBeInTheDocument();

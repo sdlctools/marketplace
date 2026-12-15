@@ -24,8 +24,14 @@ export const ALL_SKILLS: readonly MarketplaceSkill[] = PLUGINS.flatMap((plugin) 
 export const pluginPath = (plugin: Pick<MarketplacePlugin, "name">): string => `/plugins/${plugin.name}`;
 export const skillPath = (skill: Pick<MarketplaceSkill, "plugin" | "name">): string => `/plugins/${skill.plugin}/skills/${skill.name}`;
 
-/** The version a plugin is shown with: its own manifest's, as written, else the marketplace's listing's. */
-export const pluginVersion = (plugin: MarketplacePlugin): string | undefined => plugin.manifest.version ?? plugin.listing.version;
+/** A release tag's version: `v0.11.0` → `0.11.0`; none for a ref that isn't a version (a branch, a commit). */
+export const versionOfTag = (ref: string): string | undefined => (/^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(ref) ? ref.replace(/^v/, "") : undefined);
+
+/**
+ * The version a plugin is shown with: its own manifest's, as written, else the marketplace's listing's, else the
+ * pinned release tag's (from v0.11.0 the manifests name none: "the version lives only in the tag").
+ */
+export const pluginVersion = (plugin: MarketplacePlugin): string | undefined => plugin.manifest.version ?? plugin.listing.version ?? versionOfTag(MARKETPLACE.ref);
 
 /** The first sentence of a text — a description's, for a line where the site has no words of its own. */
 export const firstSentence = (text: string): string => {

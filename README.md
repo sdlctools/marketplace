@@ -17,7 +17,7 @@ yarn test:run && yarn lint && yarn build
 The site has no catalog of its own. `marketplace.config.json` pins the repository and a release tag:
 
 ```json
-{ "repo": "sdlctools/plugins", "ref": "v0.10.0", "docsUrl": "https://sdlctools.github.io/plugins/" }
+{ "repo": "sdlctools/plugins", "ref": "v0.11.0", "docsUrl": "https://sdlctools.github.io/plugins/" }
 ```
 
 `yarn sync` (run before `dev`, `build` and the tests) reads that release — the tag's tarball from GitHub, no

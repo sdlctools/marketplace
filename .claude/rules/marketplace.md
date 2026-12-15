@@ -40,7 +40,7 @@ src/data/marketplace.ts (what screens use) · src/data/sessions.ts (the session 
   name (or one that isn't its folder's), words in `content/` for a plugin or skill the marketplace doesn't have, a
   feature list that isn't three, an unknown key, a missing session file.
 - **Versions are shown as written.** The marketplace's version is the release tag (`ref`); a plugin's is its own
-  `plugin.json`'s, else its listing's; when the two manifests differ the sync warns and the plugin's page says both.
+  `plugin.json`'s, else its listing's, else the tag's (from v0.11.0 the manifests name none); when the two manifests differ the sync warns and the plugin's page says both.
 - **A README is drawn here** with its relative links and images rewritten to GitHub at the pinned ref
   (`lib/repoLinks.ts`, through `MarkdownText`'s `urlTransform`) and GitHub's heading ids (`headingIds`), so its
   own table of contents works.
