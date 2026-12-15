@@ -13,6 +13,7 @@ import {
   PLUGIN_KEYWORDS,
   PLUGINS,
   pluginVersion,
+  versionOfTag,
   repoUrl,
   skillOf,
   skillPath,
@@ -27,7 +28,7 @@ import { hasSession } from "./sessions";
 
 describe("the marketplace, as synced", () => {
   it("is sdlctools at the pinned release, with its two plugins and their skills — never _shared", () => {
-    expect(marketplace).toMatchObject({ name: "sdlctools", repo: "sdlctools/plugins", ref: "v0.10.0", docsUrl: "https://sdlctools.github.io/plugins/" });
+    expect(marketplace).toMatchObject({ name: "sdlctools", repo: "sdlctools/plugins", ref: "v0.11.0", docsUrl: "https://sdlctools.github.io/plugins/" });
     expect(PLUGINS.map((plugin) => plugin.name)).toEqual(["jira-sdlc", "stack"]);
     expect(pluginByName("jira-sdlc")?.skills.map((skill) => skill.name)).toEqual([
       "handover",
@@ -42,9 +43,18 @@ describe("the marketplace, as synced", () => {
     expect(ALL_SKILLS.some((skill) => skill.name.startsWith("_"))).toBe(false);
   });
 
-  it("shows each plugin's manifest version as written — jira-sdlc still says 0.9.4 at v0.10.0 (backlog item 546)", () => {
-    expect(pluginVersion(pluginByName("jira-sdlc")!)).toBe("0.9.4");
-    expect(pluginVersion(pluginByName("stack")!)).toBe("0.1.0");
+  it("shows each plugin's version: its manifests name none at v0.11.0, so the release tag's", () => {
+    expect(pluginByName("jira-sdlc")?.manifest.version).toBeUndefined();
+    expect(pluginByName("jira-sdlc")?.listing.version).toBeUndefined();
+    expect(pluginVersion(pluginByName("jira-sdlc")!)).toBe("0.11.0");
+    expect(pluginVersion(pluginByName("stack")!)).toBe("0.11.0");
+  });
+
+  it("reads a tag's version: v0.11.0 → 0.11.0, none for a branch or a commit", () => {
+    expect(versionOfTag("v0.11.0")).toBe("0.11.0");
+    expect(versionOfTag("1.2.3")).toBe("1.2.3");
+    expect(versionOfTag("main")).toBeUndefined();
+    expect(versionOfTag("eefd438")).toBeUndefined();
   });
 
   it("gives every skill its invocation and SKILL.md, and a session only where content/ has one, each in the build", () => {
@@ -68,8 +78,8 @@ describe("what the screens ask of it", () => {
     expect(addMarketplaceCommand).toBe("/plugin marketplace add sdlctools/plugins");
     expect(installCommand({ name: "stack" })).toBe("/plugin install stack@sdlctools");
     expect(skillPath({ plugin: "stack", name: "survey" })).toBe("/plugins/stack/skills/survey");
-    expect(repoUrl("plugins/stack")).toBe("https://github.com/sdlctools/plugins/blob/v0.10.0/plugins/stack");
-    expect(repoUrl()).toBe("https://github.com/sdlctools/plugins/tree/v0.10.0");
+    expect(repoUrl("plugins/stack")).toBe("https://github.com/sdlctools/plugins/blob/v0.11.0/plugins/stack");
+    expect(repoUrl()).toBe("https://github.com/sdlctools/plugins/tree/v0.11.0");
   });
 
   it("finds a skill of a plugin, and nothing for another plugin's or an unknown one", () => {

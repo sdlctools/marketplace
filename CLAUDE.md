@@ -40,7 +40,10 @@ yarn build        # tsc -b, then vite build
 yarn build:static # static HTML for every route, plugin and skill, in both languages (BASE_PATH, DEPLOY_TARGET=gh)
 ```
 
-Before calling a change done: `yarn test:run`, `yarn lint` and `yarn build`.
+After each change, only its own tests (`yarn test:run <its test files>`, or `yarn test:run --changed`; the `pretest`
+sync needs the plugins tarball, a warm `.cache/` or the network), then a local commit. The whole suite comes at the end
+of the round, before a push: `yarn test:run`, `yarn lint` and `yarn build`. (The workspace's `AGENTS.md`, *Working*,
+is the rule.) Push only when asked.
 
 ## Notes
 
